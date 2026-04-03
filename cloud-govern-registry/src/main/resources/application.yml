@@ -1,0 +1,91 @@
+server:
+  port: 8300
+
+spring:
+  application:
+    name: cloud-govern-registry
+  profiles:
+    active: dev
+  config:
+    import:
+      - optional:nacos:${spring.application.name}.yml?refresh=true
+  cloud:
+    nacos:
+      # 服务发现配置
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        namespace: ${NACOS_NAMESPACE:}
+        group: DEFAULT_GROUP
+      # 配置中心配置
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        namespace: ${NACOS_NAMESPACE:}
+        group: DEFAULT_GROUP
+        file-extension: yml
+        import-check:
+          enabled: false
+
+  # Redis 配置
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 0
+      timeout: 10000ms
+
+# Nacos Open API 配置
+nacos:
+  server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+  namespace: ${NACOS_NAMESPACE:}
+  username: ${NACOS_USERNAME:nacos}
+  password: ${NACOS_PASSWORD:nacos}
+
+# Sa-Token 配置
+sa-token:
+  # Token 名称
+  token-name: Authorization
+  # Token 有效期（秒），默认30天
+  timeout: 2592000
+  # Token 临时有效期（指定时间内无操作过期）
+  active-timeout: -1
+  # 是否允许同一账号多地登录
+  is-concurrent: true
+  # 多人登录同一账号时，是否共用一个 Token
+  is-share: true
+  # Token 风格
+  token-style: uuid
+  # 是否输出操作日志
+  is-log: true
+  # 是否从 Cookie 中读取 Token
+  is-read-cookie: false
+  # 是否从请求体里读取 Token
+  is-read-body: false
+  # 是否从 Header 中读取 Token
+  is-read-header: true
+  # Token 前缀
+  token-prefix: Bearer
+  # JWT 密钥
+  jwt-secret-key: cloud-govern-jwt-secret-key-2026
+
+# Actuator 配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+# Knife4j API 文档配置
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.cloud.govern: DEBUG

@@ -45,6 +45,70 @@ const routes: RouteRecordRaw[] = [
           },
         ],
       },
+      {
+        path: 'registry',
+        name: 'Registry',
+        meta: { title: '服务注册', icon: 'cloud' },
+        children: [
+          {
+            path: 'service',
+            name: 'ServiceRegistry',
+            component: () => import('@/pages/registry/service/index.vue'),
+            meta: { title: '服务管理', icon: 'server' },
+          },
+        ],
+      },
+      {
+        path: 'config',
+        name: 'ConfigCenter',
+        meta: { title: '配置中心', icon: 'setting-1' },
+        children: [
+          {
+            path: 'config',
+            name: 'Config',
+            component: () => import('@/pages/config/config/index.vue'),
+            meta: { title: '配置管理', icon: 'file' },
+          },
+        ],
+      },
+      {
+        path: 'monitor',
+        name: 'Monitor',
+        meta: { title: '服务监控', icon: 'location' },
+        children: [
+          {
+            path: 'health',
+            name: 'Health',
+            component: () => import('@/pages/monitor/health/index.vue'),
+            meta: { title: '健康监控', icon: 'heart' },
+          },
+          {
+            path: 'alert-rule',
+            name: 'AlertRule',
+            component: () => import('@/pages/monitor/alert-rule/index.vue'),
+            meta: { title: '告警规则', icon: 'notification' },
+          },
+          {
+            path: 'alert-record',
+            name: 'AlertRecord',
+            component: () => import('@/pages/monitor/alert-record/index.vue'),
+            meta: { title: '告警记录', icon: 'history' },
+          },
+        ],
+      },
+      {
+        path: 'gateway',
+        name: 'GatewayAdmin',
+        meta: { title: '网关管理', icon: 'gateway' },
+        children: [
+          {
+            path: 'route',
+            name: 'GatewayRoute',
+            component: () => import('@/pages/gateway/route/index.vue'),
+            meta: { title: '路由管理', icon: 'route' },
+          },
+        ],
+      },
     ],
   },
   {
