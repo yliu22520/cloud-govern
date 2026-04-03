@@ -1,36 +1,58 @@
-# IDE
-.idea/
-*.iml
-*.ipr
-*.iws
-.vscode/
-
-# Java
+```
+# Dependencies
 target/
-*.class
-*.jar
-*.war
-*.ear
-*.log
-*.gz
 
-# Maven
-.mvn/
-
-# Node.js
-node_modules/
-dist/
-*.local
+# IDE
+.vscode/
+.idea/
 
 # Logs
-logs/
 *.log
 
-# OS
+# Environment
+.env
+.env.local
+*.env.*
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Build outputs
+build/
+dist/
+*.jar
+*.war
+*.class
+
+# Temporary files
+*.tmp
+*.swp
+
+# OS specific
 .DS_Store
 Thumbs.db
 
-# Env
-.env
-.env.local
-.env.*.local
+# Test coverage
+coverage/
+htmlcov/
+.coverage
+
+# MyPy
+.mypy_cache/
+
+# Pytest
+.pytest_cache/
+
+# Gradle
+.gradle/
+
+# Node
+node_modules/
+
+# Virtual environments
+venv/
+.venv/
+```

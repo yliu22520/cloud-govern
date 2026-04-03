@@ -11,12 +11,16 @@ import com.cloud.govern.auth.entity.SysUser;
 import com.cloud.govern.auth.mapper.SysUserMapper;
 import com.cloud.govern.common.enums.ErrorCode;
 import com.cloud.govern.common.exception.BusinessException;
+import com.cloud.govern.system.entity.SysMenu;
+import com.cloud.govern.system.entity.SysRole;
+import com.cloud.govern.system.mapper.SysMenuMapper;
+import com.cloud.govern.system.mapper.SysRoleMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 认证服务
@@ -29,6 +33,8 @@ import java.util.List;
 public class AuthService {
 
     private final SysUserMapper sysUserMapper;
+    private final SysRoleMapper sysRoleMapper;
+    private final SysMenuMapper sysMenuMapper;
 
     /**
      * 登录
@@ -71,13 +77,13 @@ public class AuthService {
         vo.setNickname(user.getNickname());
         vo.setAvatar(user.getAvatar());
 
-        // TODO: 查询用户角色和权限
-        List<String> roles = new ArrayList<>();
-        roles.add("admin");
+        // 查询用户角色和权限
+        List<String> roles = getUserRoles(user.getId());
+        List<String> permissions = getUserPermissions(user.getId());
         vo.setRoles(roles);
-        vo.setPermissions(new ArrayList<>());
+        vo.setPermissions(permissions);
 
-        log.info("用户登录成功: {}", user.getUsername());
+        log.info("用户登录成功：{}, 角色：{}", user.getUsername(), roles);
         return vo;
     }
 
@@ -87,7 +93,7 @@ public class AuthService {
     public void logout() {
         Long userId = StpUtil.getLoginIdAsLong();
         StpUtil.logout();
-        log.info("用户退出登录: {}", userId);
+        log.info("用户退出登录：{}", userId);
     }
 
     /**
@@ -111,13 +117,42 @@ public class AuthService {
         vo.setPhone(user.getPhone());
         vo.setAvatar(user.getAvatar());
 
-        // TODO: 查询用户角色和权限
-        List<String> roles = new ArrayList<>();
-        roles.add("admin");
+        // 查询用户角色和权限
+        List<String> roles = getUserRoles(userId);
+        List<String> permissions = getUserPermissions(userId);
         vo.setRoles(roles);
-        vo.setPermissions(new ArrayList<>());
+        vo.setPermissions(permissions);
 
         return vo;
+    }
+
+    /**
+     * 根据用户 ID 获取角色列表
+     *
+     * @param userId 用户 ID
+     * @return 角色标识列表
+     */
+    public List<String> getUserRoles(Long userId) {
+        List<SysRole> roles = sysRoleMapper.selectRolesByUserId(userId);
+        return roles.stream()
+                .filter(role -> role.getStatus() == 1)
+                .map(SysRole::getRoleKey)
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * 根据用户 ID 获取权限列表
+     *
+     * @param userId 用户 ID
+     * @return 权限标识列表
+     */
+    public List<String> getUserPermissions(Long userId) {
+        List<SysMenu> menus = sysMenuMapper.selectMenusByUserId(userId);
+        return menus.stream()
+                .filter(menu -> menu.getStatus() == 1 && menu.getPerms() != null && !menu.getPerms().isEmpty())
+                .map(SysMenu::getPerms)
+                .distinct()
+                .collect(Collectors.toList());
     }
 
 }
