@@ -94,6 +94,11 @@
                 <artifactId>cloud-govern-common</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>com.cloud.govern</groupId>
+                <artifactId>cloud-govern-system</artifactId>
+                <version>${project.version}</version>
+            </dependency>
 
             <!-- MyBatis-Plus -->
             <dependency>
