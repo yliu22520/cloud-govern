@@ -1,0 +1,36 @@
+server:
+  port: 8849
+
+spring:
+  application:
+    name: cloud-govern-config
+  
+  datasource:
+    platform: mysql
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/nacos_config?characterEncoding=utf8&connectTimeout=1000&socketTimeout=3000&autoReconnect=true&useUnicode=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+
+nacos:
+  config:
+    server:
+      addr: 127.0.0.1:8848
+    data-id: cloud-govern
+    group: DEFAULT_GROUP
+    file-extension: yaml
+    auto-refresh: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: info
+    com.alibaba.nacos: info

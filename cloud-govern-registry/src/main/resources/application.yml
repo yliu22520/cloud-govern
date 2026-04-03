@@ -1,0 +1,42 @@
+server:
+  port: 8848
+
+spring:
+  application:
+    name: cloud-govern-registry
+  
+  datasource:
+    platform: mysql
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/nacos_config?characterEncoding=utf8&connectTimeout=1000&socketTimeout=3000&autoReconnect=true&useUnicode=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+
+nacos:
+  core:
+    auth:
+      enabled: false
+  naming:
+    data:
+      dir: ${user.dir}/data
+  config:
+    data:
+      dir: ${user.dir}/config
+  system:
+    param:
+      check:
+        enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: info
+    com.alibaba.nacos: info

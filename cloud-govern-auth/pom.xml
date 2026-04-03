@@ -93,6 +93,13 @@
             <artifactId>hutool-all</artifactId>
         </dependency>
 
+        <!-- System 模块 - 用于访问角色和菜单数据 -->
+        <dependency>
+            <groupId>com.cloud.govern</groupId>
+            <artifactId>cloud-govern-system</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
     </dependencies>
 
     <build>
